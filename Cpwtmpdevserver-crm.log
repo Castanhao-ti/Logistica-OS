@@ -1,0 +1,60 @@
+
+> logistica-os@0.1.0 dev
+> vite --host 127.0.0.1 --port 4200
+
+Port 4200 is in use, trying another one...
+Port 4201 is in use, trying another one...
+Port 4202 is in use, trying another one...
+Port 4203 is in use, trying another one...
+Port 4204 is in use, trying another one...
+
+  [32m[1mVITE[22m v6.4.2[39m  [2mready in [0m[1m909[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4205[22m/[39m
+[33m[vite:css][postcss] @import must precede all other statements (besides @charset or empty @layer)
+805|     Paleta: verde escuro #012d1d, neutros warm-grey, semânticos crisp
+806|     ════════════════════════════════════════════════════════════════ */
+807|  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap');
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+808|  
+809|  .pdm-overlay {[39m
+[2m09:39:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/VisaoGeralTab.tsx[22m
+[2m09:42:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m11:14:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m11:15:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/VisaoGeralTab.tsx[22m
+[2m11:15:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m11:16:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/VisaoGeralTab.tsx[22m
+[2m11:17:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/VisaoGeralTab.tsx[22m
+[2m11:17:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m11:32:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m11:32:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m11:32:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m11:33:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m11:33:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m13:30:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/App.tsx, /src/tms/components/Sidebar.tsx, /src/tms/crm/CarteiraTab.tsx, /src/tms/crm/MinhaAgendaTab.tsx, /src/tms/crm/VisaoGeralTab.tsx, /src/tms/crm/RegistrarAcaoModal.tsx[22m
+[2m13:30:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/App.tsx, /src/tms/components/Sidebar.tsx, /src/tms/crm/CarteiraTab.tsx, /src/tms/crm/MinhaAgendaTab.tsx, /src/tms/crm/VisaoGeralTab.tsx, /src/tms/crm/RegistrarAcaoModal.tsx[22m
+[2m13:35:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m13:35:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CrmPage.tsx[22m
+[2m13:35:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CrmPage.tsx[22m
+[2m13:35:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CrmPage.tsx[22m
+[2m13:39:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m13:42:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m13:42:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m13:44:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m13:44:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m13:44:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m14:57:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/App.tsx, /src/tms/components/Sidebar.tsx, /src/tms/crm/CarteiraTab.tsx, /src/tms/crm/NovaOportunidadeModal.tsx, /src/tms/crm/MinhaAgendaTab.tsx, /src/tms/crm/VisaoGeralTab.tsx, /src/tms/crm/RegistrarAcaoModal.tsx, /src/tms/crm/OportunidadesTab.tsx[22m
+[2m14:57:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx, /src/tms/crm/NovaOportunidadeModal.tsx[22m
+[2m14:58:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m14:59:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m14:59:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m15:00:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m15:00:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/CarteiraTab.tsx[22m
+[2m15:00:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/crm.css[22m
+[2m15:00:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m
+[2m15:01:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/tms/crm/MinhaAgendaTab.tsx[22m

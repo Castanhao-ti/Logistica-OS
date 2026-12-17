@@ -334,6 +334,28 @@ function PedidosTab({ user }: { user: SessionUser }) {
 
   return (
     <div className="dsc-tab-content">
+      {/* Sub-header */}
+      <div className="dsc-subheader">
+        <div className="dsc-subheader__title-area">
+          <h2 className="dsc-subheader__title">Pedidos com desconto</h2>
+          <p className="dsc-subheader__sub">
+            Análise e solicitação de aprovação.
+            {updatedAt && (
+              <span className="dsc-subheader__stamp"> · Atualizado {formatRelative(updatedAt)}</span>
+            )}
+          </p>
+        </div>
+        <button
+          className="dsc-icon-btn dsc-icon-btn--lg"
+          onClick={refresh}
+          disabled={refreshing}
+          title="Atualizar"
+          aria-label="Atualizar"
+        >
+          <RefreshCw size={16} className={refreshing ? 'dsc-spin' : ''} />
+        </button>
+      </div>
+
       {/* KPIs */}
       <div className="kpi-grid dsc-kpi-row">
         <KpiCard
@@ -377,72 +399,63 @@ function PedidosTab({ user }: { user: SessionUser }) {
           />
         </div>
 
-        <div className="dsc-date-pill" title="Data do pedido">
-          <CalendarDays size={14} className="dsc-date-pill__icon" />
-          <input
-            type="date"
-            className="dsc-date-pill__input"
-            value={dataPedido}
-            onChange={e => handleDataPedido(e.target.value)}
-            aria-label="Data do pedido"
-          />
-          {dataPedido && (
-            <button
-              type="button"
-              className="dsc-date-pill__clear"
-              onClick={() => handleDataPedido('')}
-              aria-label="Limpar data"
-              title="Limpar data"
+        <div className="dsc-filterbar__right">
+          <div className="dsc-date-pill" title="Data do pedido">
+            <CalendarDays size={14} className="dsc-date-pill__icon" />
+            <input
+              type="date"
+              className="dsc-date-pill__input"
+              value={dataPedido}
+              onChange={e => handleDataPedido(e.target.value)}
+              aria-label="Data do pedido"
+            />
+            {dataPedido && (
+              <button
+                type="button"
+                className="dsc-date-pill__clear"
+                onClick={() => handleDataPedido('')}
+                aria-label="Limpar data"
+                title="Limpar data"
+              >
+                <XCircle size={13} />
+              </button>
+            )}
+          </div>
+
+          <div className="dsc-select">
+            <select
+              className="dsc-select__field"
+              value={vendedor}
+              onChange={e => setVendedor(e.target.value)}
             >
-              <XCircle size={13} />
-            </button>
-          )}
-        </div>
+              <option value="todos">Todos os vendedores</option>
+              {vendedoresDisponiveis.map(v => (
+                <option key={v} value={v}>{v}</option>
+              ))}
+            </select>
+          </div>
 
-        <div className="dsc-select">
-          <select
-            className="dsc-select__field"
-            value={vendedor}
-            onChange={e => setVendedor(e.target.value)}
+          <div className="dsc-select dsc-select--with-icon">
+            <ArrowUpDown size={14} className="dsc-select__icon" />
+            <select
+              className="dsc-select__field"
+              value={sort}
+              onChange={e => setSort(e.target.value as SortKey)}
+            >
+              {SORT_OPTIONS.map(o => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            className={`dsc-btn dsc-btn--outline dsc-btn--small ${maisFiltros ? 'is-active' : ''}`}
+            onClick={() => setMaisFiltros(v => !v)}
           >
-            <option value="todos">Todos os vendedores</option>
-            {vendedoresDisponiveis.map(v => (
-              <option key={v} value={v}>{v}</option>
-            ))}
-          </select>
+            <SlidersHorizontal size={14} />
+            Mais filtros
+          </button>
         </div>
-
-        <div className="dsc-select dsc-select--with-icon">
-          <ArrowUpDown size={14} className="dsc-select__icon" />
-          <select
-            className="dsc-select__field"
-            value={sort}
-            onChange={e => setSort(e.target.value as SortKey)}
-          >
-            {SORT_OPTIONS.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
-        </div>
-
-        <button
-          className={`dsc-btn dsc-btn--outline dsc-btn--small ${maisFiltros ? 'is-active' : ''}`}
-          onClick={() => setMaisFiltros(v => !v)}
-        >
-          <SlidersHorizontal size={14} />
-          Mais filtros
-        </button>
-
-        <button
-          className="dsc-icon-btn dsc-icon-btn--lg"
-          style={{ marginLeft: 'auto' }}
-          onClick={refresh}
-          disabled={refreshing}
-          title={updatedAt ? `Atualizado ${formatRelative(updatedAt)}` : 'Atualizar'}
-          aria-label="Atualizar"
-        >
-          <RefreshCw size={16} className={refreshing ? 'dsc-spin' : ''} />
-        </button>
       </div>
 
       {/* Chips de status */}

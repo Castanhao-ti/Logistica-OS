@@ -1,0 +1,548 @@
+{
+  "name": "Castanhao OS - Ocorrências Viamex",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM logistica_ocorrencias ORDER BY \"id_ocorrencia\" DESC LIMIT 100000;",
+        "options": {}
+      },
+      "id": "2036f7f0-b95b-4392-b0bb-6e275c836849",
+      "name": "Consultar Banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.3,
+      "position": [
+        112,
+        -272
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "d7Efe4WHkAMff0JN",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE logistica_ocorrencias (\n    id_ocorrencia BIGINT PRIMARY KEY,    -- ID único do evento gerado pela Viamex\n    id_documento BIGINT,                 -- Referência interna do documento na Viamex\n    nfe VARCHAR(50) NOT NULL,            -- Número da NFe (Chave de ligação com Bluesoft)\n    chave_nfe VARCHAR(100),              -- Chave de Acesso da NFe\n    data_ocorrencia TIMESTAMP,           -- Data e hora em que a ocorrência de fato aconteceu\n    codigo_status VARCHAR(20),           -- Código sistêmico do status (ex: 11001, 107)\n    descricao_status VARCHAR(255),       -- Texto descritivo (ex: ENTREGA REALIZADA NORMALMENTE)\n    data_conclusao TIMESTAMP,            -- Data de baixa final do status\n    arquivo_id VARCHAR(100),             -- ID para buscar a foto do canhoto (quando houver)\n    protocolo_id VARCHAR(100),           -- Lote de sincronização em que o dado foi capturado\n    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Timestamp interno de controle\n);\n\n-- Índice para garantir performance instantânea quando o Front-end buscar pela NFe\nCREATE INDEX idx_nfe_busca ON logistica_ocorrencias(nfe);\n",
+        "options": {}
+      },
+      "id": "c67e4c4d-994b-4ecd-93d3-e6f285f07eb8",
+      "name": "Consultar Banco1",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        -128
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "d7Efe4WHkAMff0JN",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": "public",
+        "table": "logistica_ocorrencias",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_ocorrencia": "={{ $json.id_ocorrencia }}",
+            "id_documento": "={{ $json.id_documento }}",
+            "nfe": "={{ $json.nfe }}",
+            "chave_nfe": "={{ $json.chave_nfe }}",
+            "data_ocorrencia": "={{ $json.data_ocorrencia }}",
+            "codigo_status": "={{ $json.codigo_status }}",
+            "descricao_status": "={{ $json.descricao_status }}",
+            "data_conclusao": "={{ $json.data_conclusao }}",
+            "arquivo_id": "={{ $json.arquivo_id }}",
+            "protocolo_id": "={{ $json.protocolo_id }}",
+            "atualizado_em": "={{ $json.atualizado_em }}"
+          },
+          "matchingColumns": [
+            "id_ocorrencia"
+          ],
+          "schema": [
+            {
+              "id": "id_ocorrencia",
+              "displayName": "id_ocorrencia",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id_documento",
+              "displayName": "id_documento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "nfe",
+              "displayName": "nfe",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "chave_nfe",
+              "displayName": "chave_nfe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "data_ocorrencia",
+              "displayName": "data_ocorrencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "codigo_status",
+              "displayName": "codigo_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "descricao_status",
+              "displayName": "descricao_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "data_conclusao",
+              "displayName": "data_conclusao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "arquivo_id",
+              "displayName": "arquivo_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "protocolo_id",
+              "displayName": "protocolo_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "atualizado_em",
+              "displayName": "atualizado_em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c609e108-4fea-4e47-9cec-a280e8e362f3",
+      "name": "Upsert Ocorrencias DB",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.3,
+      "position": [
+        1360,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "d7Efe4WHkAMff0JN",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://sistrannet.viamex.com.br/wms/api/Protocolo/get-protocolo",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tenant-Domain",
+              "value": "viamex"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"login\": \"castanhao\",\n  \"senha\": \"#re%_67#edgh2ç~1858rFh4#\",\n  \"uuid\": \"14465F25-CF33-47B2-B7CE-35919AA10DAA\"\n}",
+        "options": {}
+      },
+      "id": "a2558f98-e25f-4a0c-b352-508669dbfb1a",
+      "name": "Gerar Protocolo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        688,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://sistrannet.viamex.com.br/wms/api/Ocorrencia/get-ocorrencia",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tenant-Domain",
+              "value": "viamex"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"login\": \"castanhao\",\n  \"senha\": \"#re%_67#edgh2ç~1858rFh4#\",\n  \"uuid\": \"14465F25-CF33-47B2-B7CE-35919AA10DAA\",\n  \"protocoloId\": \"{{ $json.numeroProtocolo }}\"\n}",
+        "options": {}
+      },
+      "id": "ac5bccc8-5feb-4dd1-95da-fe2cf66b8f29",
+      "name": "Buscar Ocorrencias",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        912,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": "public",
+        "table": "logistica_ocorrencias",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_ocorrencia": 0,
+            "id_documento": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_ocorrencia",
+              "displayName": "id_ocorrencia",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id_documento",
+              "displayName": "id_documento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nfe",
+              "displayName": "nfe",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "chave_nfe",
+              "displayName": "chave_nfe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "data_ocorrencia",
+              "displayName": "data_ocorrencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "codigo_status",
+              "displayName": "codigo_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "descricao_status",
+              "displayName": "descricao_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "data_conclusao",
+              "displayName": "data_conclusao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "arquivo_id",
+              "displayName": "arquivo_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "protocolo_id",
+              "displayName": "protocolo_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "atualizado_em",
+              "displayName": "atualizado_em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c7459734-b491-4c45-b364-4933357454cf",
+      "name": "Upsert no Postgres",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.3,
+      "position": [
+        1104,
+        -496
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "d7Efe4WHkAMff0JN",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Garante que o n8n não passe os 500 registros de volta para o início.\n// Agrupa tudo e retorna apenas 1 gatilho de execução limpo para recomeçar o ciclo.\n\nconst maxLoops = 50; // Limite de segurança: 50 ciclos x 500 = 25.000 registros baixados de uma vez\n\nif ($runIndex >= maxLoops) {\n  return []; // Interrompe para evitar loop infinito na API\n}\n\nreturn [{ json: { loop_count: $runIndex + 1 } }];"
+      },
+      "id": "dfbdcb01-6463-4fc0-bed5-e45e8aa56e8a",
+      "name": "Loop Control",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "5c2fabe6-fb96-4ccb-bb35-f25588211399",
+      "name": "Schedule Trigger1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const protocoloGerado = $(\"Gerar Protocolo\").last().json.numeroProtocolo;\n\nreturn $input.all().map(item => {\n  const oc = item.json;\n  return {\n    json: {\n      id_ocorrencia: oc.idDocumentoOcorrencia,\n      id_documento: oc.idDocumento,\n      nfe: oc.nFe,\n      chave_nfe: oc.chave,\n      data_ocorrencia: oc.dataOcorrencia,\n      codigo_status: oc.codigo ? String(oc.codigo).trim() : null, \n      descricao_status: oc.ocorrencia,\n      data_conclusao: oc.dataDeConclusao,\n      arquivo_id: (oc.arquivoIds && Array.isArray(oc.arquivoIds) && oc.arquivoIds.length > 0) ? oc.arquivoIds[0] : null,\n      protocolo_id: protocoloGerado,\n      atualizado_em: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "id": "21c532d8-5713-4fd5-bcdc-c0789311620d",
+      "name": "Transformar Dados1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 1.01,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1168,
+        256
+      ],
+      "id": "c48f6720-2d5c-4b78-80c4-75273726d5f4",
+      "name": "Wait",
+      "webhookId": "bfb5c835-592e-46e9-8ab5-ffe53b727784"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gerar Protocolo": {
+      "main": [
+        [
+          {
+            "node": "Buscar Ocorrencias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Ocorrencias": {
+      "main": [
+        [
+          {
+            "node": "Transformar Dados1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert no Postgres": {
+      "main": [
+        []
+      ]
+    },
+    "Loop Control": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Gerar Protocolo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transformar Dados1": {
+      "main": [
+        [
+          {
+            "node": "Upsert Ocorrencias DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Ocorrencias DB": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Gerar Protocolo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b3c637f4-03d8-4cc0-b672-56cbc1a66edc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f4cc5f61dd32b23c4eec8ab8ee0a5c9c4feec880dd188470ce801590b1d6b846"
+  },
+  "id": "1um3L4OPO5OkZDh3",
+  "tags": []
+}
